@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0a09">
+  <meta name="robots" content="noindex, nofollow">
+  <title>THE FIND</title>
+  <meta name="description" content="By invitation only. Gion, Kyoto.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-locked">
+
+  <!-- ============ GATE (intro + invitation code) ============ -->
+  <section class="gate" id="gate" aria-label="Invitation">
+    <div class="gate__inner">
+      <p class="gate__eyebrow">祇園 &middot; Kyoto</p>
+      <h1 class="gate__headline" id="headline" aria-label="You weren't supposed to find this.">
+        <span class="gate__line" data-text="You weren't supposed"></span>
+        <span class="gate__line" data-text="to find this."></span>
+      </h1>
+
+      <form class="gate__form" id="gateForm" autocomplete="off" novalidate>
+        <label class="gate__label" for="code">Enter your invitation code</label>
+        <div class="gate__field">
+          <input id="code" name="code" type="text" inputmode="text" maxlength="12"
+                 placeholder="&bull; &bull; &bull; &bull; &bull; &bull; &bull; &bull;"
+                 autocapitalize="characters" spellcheck="false">
+          <button type="submit" class="gate__submit" aria-label="Enter">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <p class="gate__msg" id="gateMsg" role="status" aria-live="polite"></p>
+        <p class="gate__hint">The code is printed on the back of your card.</p>
+      </form>
+    </div>
+
+    <!-- sliding doors (fusuma) shown when the code is accepted -->
+    <div class="doors" aria-hidden="true">
+      <div class="doors__panel doors__panel--left"></div>
+      <div class="doors__panel doors__panel--right"></div>
+    </div>
+  </section>
+
+  <!-- ============ MAIN SITE ============ -->
+  <div class="site" id="site" aria-hidden="true">
+
+    <header class="nav" id="nav">
+      <a href="#top" class="nav__logo">THE&nbsp;FIND</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <nav class="nav__menu" id="navMenu">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#collection">Collection</a>
+        <a href="#reserve" class="nav__cta">Reserve</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero__seal" aria-hidden="true">見</div>
+      <p class="hero__eyebrow reveal">Welcome. You found it.</p>
+      <h2 class="hero__title reveal">THE&nbsp;FIND</h2>
+      <p class="hero__sub reveal">An invitation-only MLB card room,<br>hidden somewhere in Gion, Kyoto.</p>
+      <p class="hero__date reveal">Opening 2027</p>
+      <a href="#about" class="hero__scroll" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+      <div class="section__head reveal">
+        <span class="section__num">壱</span>
+        <p class="section__kicker">About</p>
+        <h2 class="section__title">A room that<br>isn't on any map.</h2>
+      </div>
+      <div class="about__body">
+        <p class="reveal">
+          Behind an unmarked door in Gion, Kyoto's oldest geisha district,
+          there is a quiet room with only a few seats. No sign. No storefront.
+          No walk-ins.
+        </p>
+        <p class="reveal">
+          THE FIND is a private room for MLB trading cards. We look for cards that
+          rarely come to market &mdash; vintage icons, rookie gems and one-of-one rarities &mdash;
+          and present them one at a time, the way a Kyoto tea house serves a single bowl.
+        </p>
+        <p class="reveal">
+          Our guests are travellers from all over the world. If you are holding our card,
+          someone thought you should be one of them.
+        </p>
+      </div>
+      <ul class="pillars">
+        <li class="pillar reveal">
+          <span class="pillar__jp">招</span>
+          <h3>By Invitation</h3>
+          <p>Entry is by invitation code and reservation only.</p>
+        </li>
+        <li class="pillar reveal">
+          <span class="pillar__jp">秘</span>
+          <h3>Hidden Location</h3>
+          <p>The address is shared only with confirmed guests.</p>
+        </li>
+        <li class="pillar reveal">
+          <span class="pillar__jp">一</span>
+          <h3>One Guest at a Time</h3>
+          <p>Each visit is private. The room is yours.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section experience" id="experience">
+      <div class="section__head reveal">
+        <span class="section__num">弐</span>
+        <p class="section__kicker">The Experience</p>
+        <h2 class="section__title">Received,<br>not purchased.</h2>
+      </div>
+      <p class="experience__lead reveal">
+        The highlight of every visit is the moment your card is handed to you,
+        in our hidden room in Gion.
+      </p>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step__no">01</span>
+          <div>
+            <h3>The Approach</h3>
+            <p>On the day, we send you the location. A short walk through Gion's lantern-lit lanes brings you to an unmarked door.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step__no">02</span>
+          <div>
+            <h3>The Room</h3>
+            <p>Take your seat in a quiet room of wood, paper and soft light. A cup of Kyoto tea is served while we talk about what you love.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step__no">03</span>
+          <div>
+            <h3>The Unveiling</h3>
+            <p>Cards are revealed one by one from a wooden box, on a black lacquer tray. Take your time. Hold them. Ask anything.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step__no">04</span>
+          <div>
+            <h3>The Hand-over</h3>
+            <p>Your card is wrapped in handmade washi paper, sealed with our stamp, and handed to you &mdash; a story to take home.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- COLLECTION -->
+    <section class="section collection" id="collection">
+      <div class="section__head reveal">
+        <span class="section__num">参</span>
+        <p class="section__kicker">Collection</p>
+        <h2 class="section__title">A glimpse<br>inside the box.</h2>
+      </div>
+      <p class="collection__note reveal">Sample pieces. The full collection is shown only in the room.</p>
+
+      <div class="cards" id="cards"><!-- filled by script.js --></div>
+    </section>
+
+    <!-- RESERVATION -->
+    <section class="section reserve" id="reserve">
+      <div class="section__head reveal">
+        <span class="section__num">肆</span>
+        <p class="section__kicker">Reservation</p>
+        <h2 class="section__title">Request<br>your visit.</h2>
+      </div>
+      <p class="reserve__lead reveal">
+        Tell us when you will be in Kyoto. We will reply by email within 48 hours
+        to confirm your visit.
+      </p>
+
+      <form class="form reveal" id="reserveForm" novalidate>
+        <div class="form__row">
+          <label for="f-name">Full name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="form__row">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+        </div>
+        <div class="form__row">
+          <label for="f-country">Country / Region</label>
+          <input id="f-country" name="country" type="text" autocomplete="country-name">
+        </div>
+        <div class="form__grid">
+          <div class="form__row">
+            <label for="f-date">Preferred date</label>
+            <input id="f-date" name="date" type="date" required>
+          </div>
+          <div class="form__row">
+            <label for="f-guests">Guests</label>
+            <select id="f-guests" name="guests">
+              <option>1</option>
+              <option selected>2</option>
+              <option>3</option>
+              <option>4</option>
+            </select>
+          </div>
+        </div>
+        <div class="form__row">
+          <label for="f-time">Preferred time</label>
+          <select id="f-time" name="time">
+            <option>Afternoon (14:00 &ndash; 17:00)</option>
+            <option selected>Evening (18:00 &ndash; 21:00)</option>
+            <option>Late night (21:00 &ndash; 24:00)</option>
+          </select>
+        </div>
+        <fieldset class="form__row form__chips">
+          <legend>What are you looking for?</legend>
+          <label><input type="checkbox" name="interest" value="vintage"><span>Vintage</span></label>
+          <label><input type="checkbox" name="interest" value="rookie"><span>Rookies</span></label>
+          <label><input type="checkbox" name="interest" value="autograph"><span>Autographs</span></label>
+          <label><input type="checkbox" name="interest" value="japanese"><span>Japanese players</span></label>
+          <label><input type="checkbox" name="interest" value="surprise"><span>Surprise me</span></label>
+        </fieldset>
+        <div class="form__row">
+          <label for="f-msg">Message <span class="opt">(optional)</span></label>
+          <textarea id="f-msg" name="message" rows="4" placeholder="Players, teams, budget, the occasion…"></textarea>
+        </div>
+        <div class="form__row">
+          <label for="f-code">Invitation code</label>
+          <input id="f-code" name="code" type="text" readonly>
+        </div>
+        <button type="submit" class="btn">Send request</button>
+        <p class="form__error" id="formError" role="alert"></p>
+      </form>
+
+      <div class="thanks" id="thanks" hidden>
+        <div class="thanks__seal" aria-hidden="true">承</div>
+        <h3>Your request has been received.</h3>
+        <p>We will be in touch by email. Until then, keep this between us.</p>
+        <p class="thanks__proto">(Prototype &mdash; nothing was actually sent.)</p>
+      </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section class="section location" id="location">
+      <div class="location__box reveal">
+        <p class="section__kicker">Location</p>
+        <p class="location__area">Gion, Kyoto, Japan</p>
+        <p class="location__redacted" aria-label="Address hidden">
+          <span></span><span></span><span></span>
+        </p>
+        <p class="location__text">Location revealed upon reservation.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="footer__logo">THE FIND</p>
+      <p class="footer__copy">You weren't supposed to find this.</p>
+      <p class="footer__small">&copy; 2027 THE FIND &middot; Gion, Kyoto &middot; By invitation only</p>
+      <button class="footer__lock" id="relock" type="button">Leave quietly</button>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
