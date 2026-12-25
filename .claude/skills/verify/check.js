@@ -9,6 +9,8 @@ const out = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), "thefind-")
 fs.mkdirSync(out, { recursive: true });
 const url = pathToFileURL(path.resolve(__dirname, "../../../index.html")).href;
 const CODE = "GION2027";
+const FAKE_ENDPOINT = "https://reserve.example/exec";
+const scriptSource = fs.readFileSync(path.resolve(__dirname, "../../../script.js"), "utf8");
 const SCREENS = [
   { name: "phone", viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true },
   { name: "desktop", viewport: { width: 1280, height: 800 } },
@@ -28,6 +30,22 @@ async function run(browser, { name, ...options }) {
   const page = await context.newPage();
   page.setDefaultTimeout(8000);
   const errors = [];
+  // 本物の予約を送らないよう、送信先を必ず偽物に差し替える
+  let endpoint = FAKE_ENDPOINT;
+  const pattern = /const RESERVE_ENDPOINT = "[^"]*";/;
+  if (!pattern.test(scriptSource)) throw new Error("RESERVE_ENDPOINT が見つからない");
+  await page.route("**/script.js", (route) => route.fulfill({
+    contentType: "text/javascript",
+    body: scriptSource.replace(pattern, `const RESERVE_ENDPOINT = "${endpoint}";`),
+  }));
+  const sent = [];
+  let answer = { status: 200, body: '{"ok":true}' };
+  await page.route(FAKE_ENDPOINT, async (route) => {
+    sent.push(Object.fromEntries(new URLSearchParams(route.request().postData())));
+    await new Promise((r) => setTimeout(r, 500));
+    if (!answer) return route.abort();
+    return route.fulfill({ ...answer, contentType: "application/json", headers: { "access-control-allow-origin": "*" } });
+  });
   page.on("pageerror", (e) => errors.push(e.message));
   const shot = (n, fullPage = false) =>
     page.screenshot({ path: path.join(out, `${name}-${n}.png`), fullPage });
@@ -118,21 +136,62 @@ async function run(browser, { name, ...options }) {
   await check("おかしなメールアドレスでは送信できない", async () => {
     await page.fill("#f-email", "not-an-email");
     await page.click("#reserveForm .btn");
-    return page.isHidden("#thanks");
+    return (await page.isHidden("#thanks")) && sent.length === 0;
   });
+  await page.fill("#f-email", "guest@example.com");
+  await page.fill("#f-msg", "=1+1 & 日本語");
+  await page.locator("#reserveForm .form__chips label").nth(0).click();
+  await page.locator("#reserveForm .form__chips label").nth(2).click();
+  for (const [label, bad] of [
+    ["通信が切れたとき", null],
+    ["受け取り側が断ったとき", { status: 200, body: '{"ok":false,"error":"limit"}' }],
+    ["受け取り側が壊れているとき", { status: 500, body: "<html>" }],
+  ]) {
+    await check(label + "は、入力を残してもう一度送れる", async () => {
+      answer = bad;
+      await page.click("#reserveBtn");
+      await waitText("#formError", "Your request could not be sent. Please try again in a moment.");
+      return (await page.isHidden("#thanks")) && (await page.isEnabled("#reserveBtn")) &&
+        (await page.inputValue("#f-name")) === "Test Guest";
+    });
+  }
+  await shot("5-error");
+  answer = { status: 200, body: '{"ok":true}' };
   await check("正しく入力すると受付画面になる", async () => {
-    await page.fill("#f-email", "guest@example.com");
-    await page.click("#reserveForm .btn");
+    sent.splice(0, sent.length, sent[0]);
+    // 連打しても一度しか送らない
+    await page.evaluate(() => {
+      const f = document.getElementById("reserveForm");
+      f.requestSubmit(); f.requestSubmit(); f.requestSubmit();
+    });
     await page.waitForSelector("#thanks", { state: "visible" });
-    return page.isHidden("#reserveForm");
+    return (await page.isHidden("#reserveForm")) && (await page.isHidden("#thanksProto")) && sent.length === 2;
+  });
+  await check("入力した内容がそのまま送られ、再送でも受付IDが同じ", async () => {
+    const [first, last] = sent;
+    return last.name === "Test Guest" && last.email === "guest@example.com" &&
+      last.message === "=1+1 & 日本語" && last.interest === "vintage, autograph" &&
+      last.guests === "2" && last.code === CODE && last.website === "" &&
+      last.time.startsWith("Evening") && Boolean(last.id) && first.id === last.id;
   });
   await page.waitForTimeout(1500);
-  await shot("5-thanks");
+  await shot("6-thanks");
 
   // 再訪と退出
   await check("読み込み直しても入口は省略される", async () => {
     await page.goto(url, { waitUntil: "domcontentloaded" });
     return page.isHidden("#gate");
+  });
+  await check("送信先が未設定なら、送っていないと正直に表示する", async () => {
+    endpoint = "";
+    const before = sent.length;
+    await page.goto(url, { waitUntil: "domcontentloaded" });
+    await page.fill("#f-name", "Test Guest");
+    await page.fill("#f-email", "guest@example.com");
+    await page.fill("#f-date", await page.getAttribute("#f-date", "min"));
+    await page.click("#reserveBtn");
+    await page.waitForSelector("#thanksProto", { state: "visible" });
+    return sent.length === before;
   });
   await check("Leave quietlyで入口に戻る", async () => {
     await page.click("#relock");

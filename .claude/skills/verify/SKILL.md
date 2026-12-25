@@ -1,6 +1,6 @@
 ---
 name: verify
-description: THE FINDのサイトを実際のブラウザで動かし、スマホとPCの両方で入口から予約まで確認する。index.html・style.css・script.jsを変えたら、完了と伝える前に使う。文書だけの変更では不要。
+description: THE FINDのサイトを実際のブラウザで動かし、スマホとPCの両方で入口から予約まで確認する。index.html・style.css・script.js・google/を変えたら、完了と伝える前に使う。文書だけの変更では不要。
 user-invocable: true
 ---
 
@@ -8,7 +8,10 @@ user-invocable: true
 
    ```
    node .claude/skills/verify/check.js <スクリーンショットの保存先>
+   node .claude/skills/verify/check-google.js
    ```
+
+   2つは同時に動かしてよい。どちらも本物の予約やメールは送らない（送信先を偽物に差し替えている）。
 
    保存先は一時フォルダにし、画像をコミットしない。Playwrightが必要（クラウド環境には導入済み）。
 
@@ -19,5 +22,7 @@ user-invocable: true
 4. 失敗したらサイト側を直して1からやり直す。確認項目を消したり緩めたりして通さない。仕様を意図して変えたときだけ、項目も合わせて直す。
 
 5. 何を試し、どうなったかを日本語で短く報告する。動かせなかったときは、そのエラーを伝える。
+
+Google側の本物の動作は確認できない。`google/` を変えたら、オーナーに再デプロイと試し送信を頼む。
 
 本物のiPhoneのSafariは確認できない。大きな変更のあとは、オーナーに実機でも見てもらう。

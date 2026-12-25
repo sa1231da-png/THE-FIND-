@@ -183,15 +183,15 @@
       <form class="form reveal" id="reserveForm" novalidate>
         <div class="form__row">
           <label for="f-name">Full name</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" required>
+          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required>
         </div>
         <div class="form__row">
           <label for="f-email">Email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" required>
         </div>
         <div class="form__row">
           <label for="f-country">Country / Region</label>
-          <input id="f-country" name="country" type="text" autocomplete="country-name">
+          <input id="f-country" name="country" type="text" autocomplete="country-name" maxlength="100">
         </div>
         <div class="form__grid">
           <div class="form__row">
@@ -226,13 +226,18 @@
         </fieldset>
         <div class="form__row">
           <label for="f-msg">Message <span class="opt">(optional)</span></label>
-          <textarea id="f-msg" name="message" rows="4" placeholder="Players, teams, budget, the occasion…"></textarea>
+          <textarea id="f-msg" name="message" rows="4" maxlength="2000" placeholder="Players, teams, budget, the occasion…"></textarea>
         </div>
         <div class="form__row">
           <label for="f-code">Invitation code</label>
           <input id="f-code" name="code" type="text" readonly>
         </div>
-        <button type="submit" class="btn">Send request</button>
+        <!-- trap for automated spam: people never see this field -->
+        <div class="form__trap" aria-hidden="true">
+          <label for="f-website">Leave this empty</label>
+          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit" class="btn" id="reserveBtn">Send request</button>
         <p class="form__error" id="formError" role="alert"></p>
       </form>
 
@@ -240,7 +245,7 @@
         <div class="thanks__seal" aria-hidden="true">承</div>
         <h3>Your request has been received.</h3>
         <p>We will be in touch by email. Until then, keep this between us.</p>
-        <p class="thanks__proto">(Prototype &mdash; nothing was actually sent.)</p>
+        <p class="thanks__proto" id="thanksProto">(Prototype &mdash; nothing was actually sent.)</p>
       </div>
     </section>
 

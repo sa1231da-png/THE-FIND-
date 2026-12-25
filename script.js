@@ -292,20 +292,44 @@ function addTilt(frame) {
   frame.addEventListener("pointercancel", reset);
 }
 
-/* ---------- 5. Reservation form (prototype: nothing is sent) ---------- */
+/* ---------- 5. Reservation form ---------- */
+// Web app URL from google/SETUP.md. While empty, nothing is sent.
+const RESERVE_ENDPOINT = "";
+const RESERVE_TIMEOUT = 30000;
+
 const reserveForm = document.getElementById("reserveForm");
+const reserveBtn = document.getElementById("reserveBtn");
 const formError = document.getElementById("formError");
 const dateInput = document.getElementById("f-date");
 
-// earliest selectable date: tomorrow
-(function setMinDate() {
-  const d = new Date();
-  d.setDate(d.getDate() + 1);
-  dateInput.min = d.toISOString().slice(0, 10);
-})();
+// earliest selectable date: tomorrow in Kyoto (UTC+9)
+dateInput.min = new Date(Date.now() + (24 + 9) * 3600 * 1000).toISOString().slice(0, 10);
 
-reserveForm.addEventListener("submit", (e) => {
+// Same id on every retry, so a resent request is never recorded twice.
+const requestId = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+let sending = false;
+
+async function sendRequest() {
+  const data = new FormData(reserveForm);
+  const body = new URLSearchParams();
+  data.forEach((value, key) => { if (key !== "interest") body.set(key, value); });
+  body.set("interest", data.getAll("interest").join(", "));
+  body.set("id", requestId);
+
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), RESERVE_TIMEOUT);
+  try {
+    const res = await fetch(RESERVE_ENDPOINT, { method: "POST", body, signal: abort.signal });
+    const result = await res.json();
+    if (!result.ok) throw new Error(result.error);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+reserveForm.addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (sending) return;
   const required = reserveForm.querySelectorAll("[required]");
   let firstBad = null;
 
@@ -322,6 +346,23 @@ reserveForm.addEventListener("submit", (e) => {
   }
 
   formError.textContent = "";
+  if (RESERVE_ENDPOINT) {
+    sending = true;
+    reserveBtn.disabled = true;
+    reserveBtn.textContent = "Sending";
+    try {
+      await sendRequest();
+    } catch (err) {
+      formError.textContent = "Your request could not be sent. Please try again in a moment.";
+      return;
+    } finally {
+      sending = false;
+      reserveBtn.disabled = false;
+      reserveBtn.textContent = "Send request";
+    }
+    document.getElementById("thanksProto").hidden = true;
+  }
+
   reserveForm.hidden = true;
   const thanks = document.getElementById("thanks");
   thanks.hidden = false;
