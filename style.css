@@ -210,15 +210,23 @@ a { color: inherit; text-decoration: none; }
   display: flex; align-items: center; justify-content: space-between;
   padding: 18px var(--gutter);
   padding-top: max(18px, env(safe-area-inset-top));
-  transition: background 0.4s, border-color 0.4s;
+  transition: border-color 0.4s;
   border-bottom: 1px solid transparent;
 }
-.nav.is-scrolled {
+/* The blur sits on its own layer: on .nav itself it would trap the
+   full-screen phone menu inside the header bar. */
+.nav::before {
+  content: "";
+  position: absolute; inset: 0;
+  z-index: -1;
   background: rgba(11,10,9,0.85);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  border-color: var(--line);
+  opacity: 0;
+  transition: opacity 0.4s;
 }
+.nav.is-scrolled { border-color: var(--line); }
+.nav.is-scrolled::before { opacity: 1; }
 .nav__logo {
   font-family: var(--serif);
   font-size: 18px;
